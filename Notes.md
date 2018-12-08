@@ -13,6 +13,7 @@
   - see: `@vue/cli-plugin-e2e-nightwatch`
 - テストのアサーション
   - `to.include` -> `toContain` など
+- `domain.com` -> `example.com`。`domain.com` は実在するため例としては適切ではない。
 
 ### `KbnLoginForm`
 
