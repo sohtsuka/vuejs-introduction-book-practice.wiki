@@ -14,6 +14,84 @@
 - テストのアサーション
   - `to.include` -> `toContain` など
 
+### `KbnLoginForm`
+
+`handleClick()` の実装で `$nextTick` を使用しているが、理由がよくわからない。普通に呼び出すように修正。
+
+```
+    handleClick (ev) {
+      if (this.disableLoginAction) { return }
+
+      this.progress = true
+      this.error = ''
+      
+      this.onlogin({ email: this.email, password: this.password })
+        .catch(err => {
+          this.error = err.message
+        })
+        .then(() => {
+          this.progress = false
+        })
+    }
+```
+
+テストは以下のように `onlogin` 結果のPromiseと `$nextTick` の両方の解決後に行えばいい（`onlogin` だけで良さそうに思えたが、`this.progress = false` された後、`$nextTick` を行うまではcomputedプロパティ `disableLoginAction` の更新が行われない？）。
+
+```
+        it('resolveされること', (done) => {
+          const onloginResult = Promise.resolve()
+          onloginStub.mockReturnValueOnce(onloginResult)
+          loginForm.find('button').trigger('click')
+          onloginResult.then(() => {
+            loginForm.vm.$nextTick().then(() => {
+              expect(onloginStub).toBeCalledWith({
+                email: loginForm.vm.email,
+                password: loginForm.vm.password
+              })
+              expect(loginForm.vm.error).toEqual('')
+              expect(loginForm.vm.disableLoginAction).toEqual(false)
+              done()
+            })
+          })
+        })
+```
+
+
+```
+        it('rejectされること', (done) => {
+          const onloginResult = Promise.reject(new Error('login error!'))
+          onloginStub.mockReturnValueOnce(onloginResult)
+          loginForm.find('button').trigger('click')
+          onloginResult.catch(() => {
+            loginForm.vm.$nextTick().then(() => {
+              expect(onloginStub).toBeCalledWith({
+                email: loginForm.vm.email,
+                password: loginForm.vm.password
+              })
+              expect(loginForm.vm.error).toEqual('login error!')
+              expect(loginForm.vm.disableLoginAction).toEqual(false)
+              done()
+            })
+          })
+        })
+```
+
+もしくは[非同期動作のテスト](https://vue-test-utils.vuejs.org/ja/guides/testing-async-components.html)にあるように、 `flush-promises` を使用して以下のようにしてもOK。
+
+```
+        it('resolveされること', async () => {
+          onloginStub.mockReturnValueOnce(Promise.resolve())
+          loginForm.find('button').trigger('click')
+          await flushPromises()
+          expect(onloginStub).toBeCalledWith({
+            email: loginForm.vm.email,
+            password: loginForm.vm.password
+          })
+          expect(loginForm.vm.error).toEqual('')
+          expect(loginForm.vm.disableLoginAction).toEqual(false)
+        })
+```
+
 ## 不明な点
 
 - `dev-server.js` の置き場所
