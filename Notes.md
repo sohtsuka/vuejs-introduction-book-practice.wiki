@@ -93,6 +93,24 @@
         })
 ```
 
+### loginアクションハンドラ
+
+テストで、Jestでは `inject-loader` が使用できない？ため、[Jestのモック](https://jestjs.io/docs/en/mock-functions#mocking-modules)を使用するよう変更。どうやっているのかわからないが、以下のようにすれば他のモジュールの依存モジュールもモックに置き換えられる。
+
+```
+import actions from '@/store/actions'
+
+jest.mock('@/api', () => {
+  return {
+    Auth: {
+      login: jest.fn()
+    }
+  }
+})
+
+// これ以降、action.js から import ... from '@/api' でインポートしたモジュールがモックに置き換わっている
+```
+
 ## 不明な点
 
 - `dev-server.js` の置き場所
