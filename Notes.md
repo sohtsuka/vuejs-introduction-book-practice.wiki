@@ -108,7 +108,7 @@ jest.mock('@/api', () => {
   }
 })
 
-// 以降、action.js から import ... from '@/api' でインポートしたモジュールが置き換わっている。すごい
+// 以降、action.js から import ... from '@/api' でインポートしたモジュールが置き換わっている
 ```
 
 ## 不明な点
