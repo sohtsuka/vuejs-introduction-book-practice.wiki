@@ -111,6 +111,12 @@ jest.mock('@/api', () => {
 // 以降、action.js から import ... from '@/api' でインポートしたモジュールが置き換わっている
 ```
 
+[jest.mock(moduleName, factory, options)メソッドのドキュメント](https://jestjs.io/docs/en/jest-object#jestmockmodulename-factory-options)には
+
+> Modules that are mocked with jest.mock are mocked only for the file that calls jest.mock. Another file that imports the module will get the original implementation even if it runs after the test file that mocks the module.
+
+とあるのだが、他のファイルでインポートしたものもモックになっているように見える…
+
 ## 不明な点
 
 - `dev-server.js` の置き場所
