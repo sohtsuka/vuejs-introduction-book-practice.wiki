@@ -11,9 +11,49 @@
   - see: https://github.com/vuejs/vue-cli/tree/dev/docs/config
 - `test/e2e/nightwatch.conf.js` は無い。プロジェクトルートに `nightwatch.json`か `nightwatch.config.js` を置くとデフォルト設定とマージされる
   - see: `@vue/cli-plugin-e2e-nightwatch`
-- テストのアサーション
-  - `to.include` -> `toContain` など
 - `domain.com` -> `example.com`。`domain.com` は実在するため例としては適切ではない。
+
+### テストのアサーション
+
+- `to.include` -> `toContain`
+- `to.equal` -> `toEqual`
+
+#### 書籍版（Sinon）
+
+```javascript
+const spy = sinon.spy()
+expect(spy.called).to.equal(true)
+expect(spy.args[0][0].path).to.equal('/')
+
+const spy2 = sinon.spy()
+expect(spy2.called).to.equal(false)
+
+sinon.spy(obj, 'method')
+expect(obj.method.called).to.equal(true)
+obj.method.restore()
+
+const stub = sinon.stub()
+stub.resolves('value')
+stub.rejects(new Error('message'))
+```
+
+#### Jest版
+
+```javascript
+const mock = jest.fn()
+expect(mock).toBeCalledWith({ path: '/' })
+
+const mock2 = jest.fn()
+expect(mock2).not.toBeCalled()
+
+const spy = jest.spyOn(obj, 'method')
+expect(spy).toBeCalled()
+spy.mockRestore()
+
+const stub = jest.fn()
+stub.mockResolvedValue('value')
+stub.mockRejectedValue(new Error('message'))
+```
 
 ### `KbnLoginForm`
 
