@@ -18,7 +18,7 @@
 
 `handleClick()` の実装で `$nextTick` を使用しているが、理由がよくわからない。普通に呼び出すように修正。
 
-```
+```javascript
     handleClick (ev) {
       if (this.disableLoginAction) { return }
 
@@ -37,7 +37,7 @@
 
 テストは以下のように `onlogin` 結果のPromiseと `$nextTick` の両方の解決後に行えばいい（`onlogin` だけで良さそうに思えたが、`this.progress = false` された後、`$nextTick` を行うまではcomputedプロパティ `disableLoginAction` の更新が行われない？）。
 
-```
+```javascript
         it('resolveされること', (done) => {
           const onloginResult = Promise.resolve()
           onloginStub.mockReturnValueOnce(onloginResult)
@@ -57,7 +57,7 @@
 ```
 
 
-```
+```javascript
         it('rejectされること', (done) => {
           const onloginResult = Promise.reject(new Error('login error!'))
           onloginStub.mockReturnValueOnce(onloginResult)
@@ -78,7 +78,7 @@
 
 もしくは[非同期動作のテスト](https://vue-test-utils.vuejs.org/ja/guides/testing-async-components.html)にあるように、 `flush-promises` を使用して以下のようにしてもOK。
 
-```
+```javascript
         it('resolveされること', async () => {
           onloginStub.mockReturnValueOnce(Promise.resolve())
           loginForm.find('button').trigger('click')
