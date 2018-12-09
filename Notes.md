@@ -13,6 +13,13 @@
   - see: `@vue/cli-plugin-e2e-nightwatch`
 - `domain.com` -> `example.com`。`domain.com` は（おそらく）無関係な実在ドメインのため、例としては適切ではない。
 
+### コマンド
+
+| 書籍 | Vue CLI 3 (?) |
+|:----|:----|
+| `npm run unit` | `npm run test:unit` |
+| `npm run dev` | `npm run serve` |
+
 ### テストのアサーション
 
 - `to.include` -> `toContain`
