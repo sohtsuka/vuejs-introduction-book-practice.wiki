@@ -11,12 +11,14 @@
   - see: https://github.com/vuejs/vue-cli/tree/dev/docs/config
 - `test/e2e/nightwatch.conf.js` は無い。プロジェクトルートに `nightwatch.json`か `nightwatch.config.js` を置くとデフォルト設定とマージされる
   - see: `@vue/cli-plugin-e2e-nightwatch`
-- `domain.com` -> `example.com`。`domain.com` は実在するため例としては適切ではない。
+- `domain.com` -> `example.com`。`domain.com` は（おそらく）無関係な実在ドメインのため、例としては適切ではない。
 
 ### テストのアサーション
 
 - `to.include` -> `toContain`
 - `to.equal` -> `toEqual`
+- `not.to.equal` -> `not.toEqual`
+- `expect.assertions(<assert数>)` でテストが実際に実行されて成功したのか検証
 
 #### 書籍版（Sinon）
 
@@ -161,3 +163,17 @@ jest.mock('@/api', () => {
 
 - `dev-server.js` の置き場所
 - unit testツール。本では Karma だが、`vue create` では Jest と Mocha+Chai しか選択できない。Jest を選択したがどう影響するか？
+
+## その他遭遇した問題
+
+### UnhandledPromiseRejectionWarning
+
+Jestから、未解決のPromiseが残っていると怒られる。`it()` の中をいくら修正しても直らない…
+
+⇨ `beforeEach` の方に間違って `done` を渡してしまっていた。これでもテスト自体は最後まできちんと実行されるのでなかなか気づかなかった。
+
+```
+  beforeEach(done => {
+    // done が呼ばれていないので UnhandledPromiseRejectionWarning
+  }
+```
