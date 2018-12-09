@@ -17,8 +17,9 @@
 
 | 書籍 | Vue CLI 3 (?) |
 |:----|:----|
-| `npm run unit` | `npm run test:unit` |
 | `npm run dev` | `npm run serve` |
+| `npm run unit` | `npm run test:unit` |
+| `npm run e2e` | `npm run test:e2e` |
 
 ### テストのアサーション
 
