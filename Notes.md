@@ -173,6 +173,8 @@ jest.mock('@/api', () => {
 
 ## その他遭遇した問題
 
+書籍とは関係ない。
+
 ### UnhandledPromiseRejectionWarning
 
 Jestから、未解決のPromiseが残っていると怒られる。`it()` の中をいくら修正しても直らない…
@@ -184,3 +186,19 @@ Jestから、未解決のPromiseが残っていると怒られる。`it()` の�
     // done が呼ばれていないので UnhandledPromiseRejectionWarning
   }
 ```
+
+### APIモックが動作しない
+
+`vue.config.js` の `devServer` の設定が何故か全く効かない。記述は以下のようになっていた。
+
+```javascript
+const backend = require('./dev-server')
+
+module.export = {
+  devServer: {
+    before: backend
+  }
+}
+```
+
+もちろん <code>module.export<b>s</b> = {</code> でないと動かない…
